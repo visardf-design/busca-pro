@@ -20,7 +20,6 @@ service cloud.firestore {
     //   - plan: string (optional)
     //   - phone: string (optional)
     //   - location: string (optional)
-    //   - documentNumber: string (optional)
     //
     // Collection: ads
     // Document ID: {adId}

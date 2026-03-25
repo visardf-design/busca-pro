@@ -28,7 +28,7 @@ export type HelperSpecialty =
   | 'ajudante de pos obra';
 
 export type UserRole = 'professional' | 'client';
-export type ClientType = 'architect' | 'engineer' | 'final_client' | 'real_estate';
+export type ClientType = 'architect' | 'engineer' | 'final_client' | 'real_estate' | 'construction_company' | 'condo' | 'commercial' | 'industrial';
 export type UserFeature = 'ads' | 'chat' | 'photos' | 'profile' | 'reviews';
 
 export interface ServiceDelivery {
@@ -65,7 +65,6 @@ export interface UserProfile {
   reviewCount: number;
   createdAt: number;
   portfolio?: ServicePortfolio[];
-  documentNumber?: string; // CPF or CNPJ
   blockedFeatures?: UserFeature[];
   blockedCategories?: Category[];
   blockedAdIds?: string[];

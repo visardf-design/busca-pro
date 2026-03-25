@@ -17,35 +17,12 @@ export const RegistrationForm: React.FC<RegistrationFormProps> = ({ onClose, onS
   const [clientType, setClientType] = useState<ClientType>('final_client');
   const [selectedCategory, setSelectedCategory] = useState<Category | ''>('');
   const [helperSpecialty, setHelperSpecialty] = useState<HelperSpecialty | ''>('');
-  const [documentNumber, setDocumentNumber] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [displayName, setDisplayName] = useState('');
-  const [isSearching, setIsSearching] = useState(false);
-  const [fetchedData, setFetchedData] = useState<any>(null);
   const [error, setError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
-
-  const handleDocumentLookup = () => {
-    if (documentNumber.length < 11) return;
-    
-    setIsSearching(true);
-    // Mocking API lookup
-    setTimeout(() => {
-      const isCnpj = documentNumber.length > 11;
-      const name = isCnpj ? 'CONSTRUTORA EXEMPLO LTDA' : 'ROBERTO ALMEIDA SANTOS';
-      const mockEmail = isCnpj ? 'contato@construtoraexemplo.com' : 'roberto.almeida@email.com';
-      setFetchedData({
-        displayName: name,
-        email: mockEmail,
-        address: 'Rua das Obras, 123 - São Paulo, SP'
-      });
-      setDisplayName(name);
-      setEmail(mockEmail);
-      setIsSearching(false);
-    }, 1500);
-  };
 
   const handleFinalize = async () => {
     if (!email || !password || !displayName) {
@@ -77,8 +54,7 @@ export const RegistrationForm: React.FC<RegistrationFormProps> = ({ onClose, onS
         reviewCount: 0,
         plan: 'free',
         phone: '(11) 99999-9999',
-        location: fetchedData?.address || 'São Paulo, SP',
-        documentNumber: documentNumber
+        location: 'São Paulo, SP',
       };
 
       await setDoc(doc(db, 'users', user.uid), newUser);
@@ -163,7 +139,11 @@ export const RegistrationForm: React.FC<RegistrationFormProps> = ({ onClose, onS
                       { id: 'final_client', label: 'Cliente Final' },
                       { id: 'architect', label: 'Arquiteto' },
                       { id: 'engineer', label: 'Engenheiro' },
-                      { id: 'real_estate', label: 'Imobiliária' }
+                      { id: 'real_estate', label: 'Imobiliária' },
+                      { id: 'construction_company', label: 'Construtora' },
+                      { id: 'condo', label: 'Condomínio' },
+                      { id: 'commercial', label: 'Comércio' },
+                      { id: 'industrial', label: 'Indústria' }
                     ].map((type) => (
                       <button
                         key={type.id}
@@ -224,28 +204,6 @@ export const RegistrationForm: React.FC<RegistrationFormProps> = ({ onClose, onS
                       className="w-full pl-12 pr-4 py-4 bg-zinc-50 border-2 border-transparent focus:border-purple-600 focus:bg-white rounded-2xl outline-none transition-all font-bold text-zinc-900"
                     />
                   </div>
-                </div>
-              </div>
-
-              {/* Document Lookup */}
-              <div className="space-y-3">
-                <label className="text-xs font-black text-zinc-400 uppercase tracking-widest">CPF ou CNPJ (Opcional para busca)</label>
-                <div className="relative">
-                  <input 
-                    type="text" 
-                    value={documentNumber}
-                    onChange={(e) => setDocumentNumber(e.target.value.replace(/\D/g, ''))}
-                    placeholder="Apenas números"
-                    className="w-full p-4 bg-zinc-50 rounded-2xl border-none focus:ring-2 focus:ring-purple-500 outline-none font-bold"
-                  />
-                  <button 
-                    onClick={handleDocumentLookup}
-                    disabled={documentNumber.length < 11 || isSearching}
-                    className="absolute right-2 top-2 bottom-2 bg-purple-600 text-white px-4 rounded-xl font-bold text-xs hover:bg-purple-700 disabled:opacity-50 transition-all flex items-center gap-2"
-                  >
-                    {isSearching ? <Loader2 className="w-4 h-4 animate-spin" /> : <Search className="w-4 h-4" />}
-                    Buscar
-                  </button>
                 </div>
               </div>
 
